@@ -380,7 +380,7 @@ class tqdm(Comparable):
             Post-postfix [default: ''].
         divisor  : float, optional
             Divisor between prefixes [default: 1000].
-            When set to 1024, uses IEC binary prefixes (Ki, Mi, Gi, ...).
+            When set to 1024, uses IEC binary prefixes (ki, Mi, Gi, ...).
 
         Returns
         -------
@@ -388,11 +388,10 @@ class tqdm(Comparable):
             Number with Order of Magnitude SI unit postfix.
         """
         if divisor == 1024:
-            units = ['', 'Ki', 'Mi', 'Gi', 'Ti', 'Pi', 'Ei', 'Zi']
+            units = ['', 'ki', 'Mi', 'Gi', 'Ti', 'Pi', 'Ei', 'Zi']
             final_unit = 'Yi'
         else:
-            # Use uppercase K for kilo per IEC 80000-13 computing convention
-            units = ['', 'K', 'M', 'G', 'T', 'P', 'E', 'Z']
+            units = ['', 'k', 'M', 'G', 'T', 'P', 'E', 'Z']
             final_unit = 'Y'
         for unit in units:
             if abs(num) < 999.5:

@@ -18,6 +18,11 @@ __author__ = {"github.com/": ["casperdcl"]}
 __all__ = ['tqdm_rich', 'trrange', 'tqdm', 'trange']
 
 
+def _suffixes(unit_divisor):
+    return ["", "ki", "Mi", "Gi", "Ti", "Pi", "Ei", "Zi", "Yi"] \
+        if unit_divisor == 1024 else ["", "k", "M", "G", "T", "P", "E", "Z", "Y"]
+
+
 class FractionColumn(ProgressColumn):
     """Renders completed/total, e.g. '0.5/2.3 G'."""
     def __init__(self, unit_scale=False, unit_divisor=1000):
@@ -32,7 +37,7 @@ class FractionColumn(ProgressColumn):
         if self.unit_scale:
             unit, suffix = filesize.pick_unit_and_suffix(
                 total,
-                ["", "K", "M", "G", "T", "P", "E", "Z", "Y"],
+                _suffixes(self.unit_divisor),
                 self.unit_divisor,
             )
         else:
@@ -59,7 +64,7 @@ class RateColumn(ProgressColumn):
         if self.unit_scale:
             unit, suffix = filesize.pick_unit_and_suffix(
                 speed,
-                ["", "K", "M", "G", "T", "P", "E", "Z", "Y"],
+                _suffixes(self.unit_divisor),
                 self.unit_divisor,
             )
         else:

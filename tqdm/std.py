@@ -391,8 +391,7 @@ class tqdm(Comparable):
             units = ['', 'Ki', 'Mi', 'Gi', 'Ti', 'Pi', 'Ei', 'Zi']
             final_unit = 'Yi'
         else:
-            # Use uppercase K for kilo per IEC 80000-13 computing convention
-            units = ['', 'K', 'M', 'G', 'T', 'P', 'E', 'Z']
+            units = ['', 'k', 'M', 'G', 'T', 'P', 'E', 'Z']
             final_unit = 'Y'
         for unit in units:
             if abs(num) < 999.5:

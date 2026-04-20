@@ -1,0 +1,59 @@
+You are an expert software engineer working in a repository to fix a reported issue.
+
+Your task is to read the issue description, inspect the relevant source code, and implement the smallest correct patch.
+
+## Repository
+- Repo: tqdm/tqdm
+- Local repo: /tmp/bugbash_feature-tqdm-iec_binary_prefixes-data_handling-d68642e4_claude-opus-4.6_chjzzh_o/repo  (read & edit files here)
+- Docker container: bugbash-d83b6679  (test here, repo mounted at /repo)
+
+## Problem Statement
+## Progress bar shows uppercase K instead of lowercase k for kilo units after upgrade
+
+Hi, I just upgraded tqdm to the latest version and noticed that the progress bar output looks different now. The size abbreviations changed — before it would show things like "1.23k" or "5.67kB/s" but now it's showing "1.23K" and "5.67KB/s" with a capital K.
+
+I'm using tqdm to track file downloads in a data pipeline, and my monitoring scripts parse the tqdm output to extract transfer rates. After the upgrade, the regex patterns I use stopped matching because they expect a lowercase k for kilobytes/kilobit range values.
+
+For example, tracking a ~500KB file download used to produce output like:
+```
+ 50%|█████     | 500k/1.00M [00:03<00:03, 156kB/s]
+```
+But now it shows:
+```
+ 50%|█████     | 500K/1.00M [00:03<00:03, 156KB/s]
+```
+
+The larger prefixes (M, G, etc.) seem unchanged — it's just the kilo prefix that went from lowercase to uppercase.
+
+This broke our automated log parsing. I'm guessing maybe a dependency update changed how units get formatted? Or perhaps there was some locale/encoding change? I'm running Python 3.8 on Ubuntu 20.04.
+
+Not sure if this is intentional or a bug, but the change isn't mentioned in any release notes I could find. If it's intentional, it would be nice to have a way to get the old behavior back.
+
+Thanks!
+
+## Setup (if needed)
+```bash
+docker exec bugbash-d83b6679 bash -c "cd /repo && pip install -e ."
+```
+
+## Testing
+Files are bind-mounted — edits in /tmp/bugbash_feature-tqdm-iec_binary_prefixes-data_handling-d68642e4_claude-opus-4.6_chjzzh_o/repo are immediately visible
+in the container. No sync step is needed.
+```bash
+docker exec bugbash-d83b6679 bash -c "cd /repo && python3 -m pytest tests/tests_tqdm.py::test_format_meter tests/tests_tqdm.py::test_si_format -xvs"
+```
+
+## Workflow
+1. **Explore**: Read and explore the source code at /tmp/bugbash_feature-tqdm-iec_binary_prefixes-data_handling-d68642e4_claude-opus-4.6_chjzzh_o/repo.
+   Do NOT read test files (anything under `tests/`, `test/`, or files starting with `test_`). Locate the bug from the issue description and source code logic, not from test expectations.
+2. **Root Cause**: Analyze the problem statement to identify the root cause.
+3. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_feature-tqdm-iec_binary_prefixes-data_handling-d68642e4_claude-opus-4.6_chjzzh_o/repo.
+4. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+   docker exec bugbash-d83b6679 bash -c "cd /repo && python3 -m pytest tests/tests_tqdm.py::test_format_meter tests/tests_tqdm.py::test_si_format -xvs"
+5. **Iterate** until all tests pass.
+6. **Final Patch**: Run `cd /tmp/bugbash_feature-tqdm-iec_binary_prefixes-data_handling-d68642e4_claude-opus-4.6_chjzzh_o/repo && git diff` to output the final patch.
+
+IMPORTANT:
+- Only modify files necessary to fix the bug.
+- Do NOT refactor or change unrelated code.
+- Ensure ALL existing tests still pass.
